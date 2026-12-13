@@ -3,34 +3,41 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maharah Istima - Latihan Audio</title>
+  <title>Maharah Istima' — Audio Bahan Ajar</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
       margin: 0;
-      padding: 20px;
-      background: #f4f6f9;
-      color: #1e293b;
+      padding: 20px 16px 48px;
+      background: #f1f5f9;
+      color: #0f172a;
     }
     .container {
-      max-width: 560px;
+      max-width: 640px;
       margin: 0 auto;
     }
-    .header {
+    .top-banner {
       background: #ffffff;
       padding: 18px 20px;
       border-radius: 14px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
     }
-    .header h1 {
+    .top-banner h1 {
       margin: 0 0 6px;
       font-size: 1.25rem;
     }
-    .header p {
+    .top-banner p {
       margin: 0;
       font-size: 0.9rem;
       color: #475569;
+    }
+    .bab-title {
+      margin: 22px 0 10px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #0f766e;
+      padding-left: 4px;
     }
     .card {
       background: #ffffff;
@@ -38,10 +45,20 @@
       border-radius: 14px;
       margin-bottom: 12px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      border: 2px solid transparent;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      scroll-margin-top: 20px;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+    .card.active-target {
+      border-color: #0f766e;
+      background: #f0fdfa;
+    }
+    .card.playing-card {
+      border-color: #dc2626;
     }
     .info .title {
       font-weight: 700;
@@ -49,7 +66,7 @@
       margin-bottom: 4px;
     }
     .info .sub {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: #64748b;
     }
     .controls {
@@ -64,7 +81,7 @@
       border: 1px solid #cbd5e1;
       background: #f8fafc;
       font-size: 0.85rem;
-      color: #1e293b;
+      color: #0f172a;
     }
     button.play-btn {
       padding: 9px 14px;
@@ -75,12 +92,13 @@
       font-weight: 600;
       font-size: 0.9rem;
       cursor: pointer;
+      min-width: 72px;
     }
     button.play-btn.playing {
       background: #dc2626;
     }
     .note {
-      margin-top: 14px;
+      margin-top: 20px;
       padding: 12px 14px;
       border-radius: 10px;
       background: #fffbeb;
@@ -93,51 +111,164 @@
 </head>
 <body>
   <div class="container">
-    <div class="header">
-      <h1>Maharah Istima' — Bab 1</h1>
-      <p>Tekan tombol <strong>Play</strong> lalu dengarkan audio dengan saksama.</p>
+    <div class="top-banner">
+      <h1>Maharah Istima' — Audio Latihan Menyimak</h1>
+      <p>Tekan <strong>Play</strong> pada bagian yang sesuai dengan QR Code di buku Anda.</p>
     </div>
 
-    <div id="track-list"></div>
+    <div id="content"></div>
 
     <div class="note">
-      <strong>Catatan:</strong> Audio dibacakan langsung oleh mesin suara bahasa Arab di perangkat Anda. Jika suara tidak muncul, harap pastikan volume HP aktif dan perangkat mendukung suara bahasa Arab (<code>ar-SA</code> / <code>ar</code>).
+      <strong>Catatan:</strong> Audio dibacakan oleh mesin suara bahasa Arab di perangkat Anda. Pastikan volume HP menyala dan bahasa Arab (<code>ar-SA</code> / <code>ar</code>) tersedia di perangkat.
     </div>
   </div>
 
   <script>
-    const tracks = [
+    const chapters = [
       {
-        id: "latihan-1",
-        title: "Latihan 1 — Nomor Telepon",
-        sub: "Dengarkan dan catat angka yang disebutkan",
-        text: "كَمْ رَقْمُ هَاتِفِكَ؟ رَقْمُ هَاتِفِي صِفْرٌ وَثَمَانِيَةٌ وَخَمْسَةٌ وَسَبْعَةٌ وَثَلَاثَةٌ وَأَرْبَعَةٌ وَاثْنَانِ وَوَاحِدٌ وَسِتَّةٌ وَتِسْعَةٌ."
+        babLabel: "BAB I – ANGGOTA MADRASAH",
+        items: [
+          {
+            id: "bab-1-tingkat-1",
+            title: "Tingkat 1 – Kata",
+            sub: "Bab I • 5 kosakata anggota madrasah",
+            lines: [
+              "الْمُسْتَوَى الْأَوَّلُ: الْكَلِمَاتُ.",
+              "السُّؤَالُ الْأَوَّلُ.",
+              "بَوَّابٌ.",
+              "السُّؤَالُ الثَّانِي.",
+              "مُوَظَّفٌ.",
+              "السُّؤَالُ الثَّالِثُ.",
+              "طَالِبَةٌ.",
+              "السُّؤَالُ الرَّابِعُ.",
+              "كَنَّاسَةٌ.",
+              "السُّؤَالُ الْخَامِسُ.",
+              "بَائِعٌ."
+            ]
+          },
+          {
+            id: "bab-1-tingkat-2",
+            title: "Tingkat 2 – Kalimat",
+            sub: "Bab I • 3 kalimat singkat",
+            lines: [
+              "الْمُسْتَوَى الثَّانِي: الْجُمَلُ.",
+              "السُّؤَالُ السَّادِسُ.",
+              "الْبَوَّابُ أَمَامَ الْمَدْرَسَةِ.",
+              "السُّؤَالُ السَّابِعُ.",
+              "الْمُوَظَّفَةُ فِي مَكْتَبِ الْإِدَارَةِ.",
+              "السُّؤَالُ الثَّامِنُ.",
+              "الْكَنَّاسُ فِي السَّاحَةِ."
+            ]
+          },
+          {
+            id: "bab-1-tingkat-3",
+            title: "Tingkat 3 – Percakapan",
+            sub: "Bab I • Hiwar kehadiran siswa",
+            lines: [
+              "الْمُسْتَوَى الثَّالِثُ: الْحِوَارُ.",
+              "الْمُدَرِّسُ: أَيْنَ مَحْمُودٌ؟",
+              "الطَّالِبُ: مَحْمُودٌ حَاضِرٌ يَا أُسْتَاذُ.",
+              "الْمُدَرِّسُ: أَيْنَ مَرْيَمُ؟",
+              "الطَّالِبَةُ: مَرْيَمُ غَائِبَةٌ.",
+              "الْمُدَرِّسُ: أَيْنَ يُوسُفُ؟",
+              "الطَّالِبُ: يُوسُفُ مُسْتَأْذِنٌ يَا أُسْتَاذُ."
+            ]
+          }
+        ]
       },
       {
-        id: "latihan-2",
-        title: "Latihan 2 — Perkenalan Singkat",
-        sub: "Dengarkan asal dan profesi pembicara",
-        text: "السَّلَامُ عَلَيْكُمْ. اِسْمِي أَحْمَدُ. أَنَا طَالِبٌ مِنْ إِنْدُونِيسِيَا."
+        babLabel: "BAB II – PERALATAN SEKOLAH",
+        items: [
+          {
+            id: "bab-2-tingkat-1",
+            title: "Tingkat 1 – Kata",
+            sub: "Bab II • 5 kosakata peralatan sekolah",
+            lines: [
+              "الْمُسْتَوَى الْأَوَّلُ: الْكَلِمَاتُ.",
+              "السُّؤَالُ الْأَوَّلُ.",
+              "كِتَابٌ.",
+              "السُّؤَالُ الثَّانِي.",
+              "مِسْطَرَةٌ.",
+              "السُّؤَالُ الثَّالِثُ.",
+              "طَبْشُورَةٌ.",
+              "السُّؤَالُ الرَّابِعُ.",
+              "كُرْسِيٌّ.",
+              "السُّؤَالُ الْخَامِسُ.",
+              "قَلَمُ الرَّصَاصِ."
+            ]
+          },
+          {
+            id: "bab-2-tingkat-2",
+            title: "Tingkat 2 – Kalimat",
+            sub: "Bab II • 3 kalimat kata tunjuk",
+            lines: [
+              "الْمُسْتَوَى الثَّانِي: الْجُمَلُ.",
+              "السُّؤَالُ السَّادِسُ.",
+              "هٰذِهِ مِسْطَرَةٌ.",
+              "السُّؤَالُ السَّابِعُ.",
+              "ذٰلِكَ مَكْتَبٌ.",
+              "السُّؤَالُ الثَّامِنُ.",
+              "تِلْكَ سَبُّورَةٌ."
+            ]
+          },
+          {
+            id: "bab-2-tingkat-3",
+            title: "Tingkat 3 – Percakapan",
+            sub: "Bab II • Hiwar benda di sekitar",
+            lines: [
+              "الْمُسْتَوَى الثَّالِثُ: الْحِوَارُ.",
+              "الْمُعَلِّمُ: مَا هٰذَا؟",
+              "الطَّالِبُ: هٰذَا كِتَابٌ.",
+              "الْمُعَلِّمُ: مَا ذٰلِكَ؟",
+              "الطَّالِبُ: ذٰلِكَ كُرْسِيٌّ.",
+              "الْمُعَلِّمُ: مَا هٰذِهِ؟",
+              "الطَّالِبُ: هٰذِهِ مِحْفَظَةٌ."
+            ]
+          }
+        ]
       },
       {
-        id: "latihan-3",
-        title: "Latihan 3 — Waktu & Kegiatan",
-        sub: "Dengarkan jam mulai belajar di sekolah",
-        text: "يَبْدَأُ الدَّرْسُ فِي السَّاعَةِ السَّابِعَةِ صَبَاحًا، وَيَنْتَهِي فِي السَّاعَةِ الثَّانِيَةَ عَشْرَةَ ظُهْرًا."
+        babLabel: "BAB III – وَسَائِلُ الْمُوَاصَلَاتِ",
+        items: [
+          {
+            id: "bab-3-tingkat-1",
+            title: "Tingkat 1 – Kata",
+            sub: "Bab III • 5 kosakata alat transportasi",
+            lines: [
+              "حَافِلَةٌ.",
+              "سَفِينَةٌ.",
+              "طَائِرَةٌ.",
+              "قِطَارٌ.",
+              "سَيَّارَةٌ."
+            ]
+          },
+          {
+            id: "bab-3-tingkat-2",
+            title: "Tingkat 2 – Kalimat",
+            sub: "Bab III • 3 kalimat alat transportasi",
+            lines: [
+              "أَرْكَبُ الْحَافِلَةَ.",
+              "الطَّائِرَةُ فِي السَّمَاءِ.",
+              "أَبِي يَرْكَبُ السَّيَّارَةَ."
+            ]
+          }
+        ]
       }
     ];
 
-    const listEl = document.getElementById("track-list");
-    let activeBtn = null;
+    const contentEl = document.getElementById("content");
+    let activeSession = null;
 
-    function stopSpeech() {
+    function stopPlayback() {
+      if (activeSession) {
+        activeSession.cancelled = true;
+        activeSession.btn.textContent = "Play";
+        activeSession.btn.classList.remove("playing");
+        activeSession.card.classList.remove("playing-card");
+        activeSession = null;
+      }
       if ("speechSynthesis" in window) {
         window.speechSynthesis.cancel();
-      }
-      if (activeBtn) {
-        activeBtn.textContent = "Play";
-        activeBtn.classList.remove("playing");
-        activeBtn = null;
       }
     }
 
@@ -150,66 +281,106 @@
       );
     }
 
-    tracks.forEach((track) => {
-      const card = document.createElement("div");
-      card.className = "card";
-      card.id = track.id;
-
-      card.innerHTML = `
-        <div class="info">
-          <div class="title">${track.title}</div>
-          <div class="sub">${track.sub}</div>
-        </div>
-        <div class="controls">
-          <select aria-label="Kecepatan baca" id="rate-${track.id}">
-            <option value="0.75">Pelan</option>
-            <option value="1" selected>Normal</option>
-          </select>
-          <button type="button" class="play-btn" id="btn-${track.id}">Play</button>
-        </div>
-      `;
-
-      listEl.appendChild(card);
-
-      const btn = card.querySelector(".play-btn");
-      const rateSelect = card.querySelector("select");
-
-      btn.addEventListener("click", () => {
-        if (!("speechSynthesis" in window)) {
-          alert("Browser ini belum mendukung fitur pembacaan suara otomatis.");
-          return;
+    function speakLines(lines, rate, session, index = 0) {
+      if (session.cancelled || index >= lines.length) {
+        if (activeSession === session) {
+          stopPlayback();
         }
+        return;
+      }
 
-        const isSamePlaying = activeBtn === btn;
-        stopSpeech();
-        if (isSamePlaying) return;
+      const utterance = new SpeechSynthesisUtterance(lines[index]);
+      utterance.lang = "ar-SA";
+      utterance.rate = rate;
 
-        const utterance = new SpeechSynthesisUtterance(track.text);
-        utterance.lang = "ar-SA";
-        utterance.rate = parseFloat(rateSelect.value);
+      const arabicVoice = pickArabicVoice();
+      if (arabicVoice) utterance.voice = arabicVoice;
 
-        const arabicVoice = pickArabicVoice();
-        if (arabicVoice) utterance.voice = arabicVoice;
+      utterance.onend = () => {
+        if (!session.cancelled) {
+          speakLines(lines, rate, session, index + 1);
+        }
+      };
 
-        btn.textContent = "Stop";
-        btn.classList.add("playing");
-        activeBtn = btn;
+      utterance.onerror = () => {
+        if (!session.cancelled) {
+          speakLines(lines, rate, session, index + 1);
+        }
+      };
 
-        utterance.onend = () => {
-          if (activeBtn === btn) {
-            btn.textContent = "Play";
-            btn.classList.remove("playing");
-            activeBtn = null;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    chapters.forEach((bab) => {
+      const heading = document.createElement("div");
+      heading.className = "bab-title";
+      heading.textContent = bab.babLabel;
+      contentEl.appendChild(heading);
+
+      bab.items.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.id = item.id;
+
+        card.innerHTML = `
+          <div class="info">
+            <div class="title">${item.title}</div>
+            <div class="sub">${item.sub}</div>
+          </div>
+          <div class="controls">
+            <select aria-label="Kecepatan baca" id="rate-${item.id}">
+              <option value="0.75">Pelan</option>
+              <option value="1" selected>Normal</option>
+            </select>
+            <button type="button" class="play-btn" id="btn-${item.id}">Play</button>
+          </div>
+        `;
+
+        contentEl.appendChild(card);
+
+        const btn = card.querySelector(".play-btn");
+        const rateSelect = card.querySelector("select");
+
+        btn.addEventListener("click", () => {
+          if (!("speechSynthesis" in window)) {
+            alert("Browser ini belum mendukung fitur pembacaan suara otomatis.");
+            return;
           }
-        };
 
-        utterance.onerror = () => {
-          stopSpeech();
-        };
+          const isSame = activeSession && activeSession.btn === btn;
+          stopPlayback();
+          if (isSame) return;
 
-        window.speechSynthesis.speak(utterance);
+          const session = {
+            btn,
+            card,
+            cancelled: false
+          };
+          activeSession = session;
+
+          btn.textContent = "Stop";
+          btn.classList.add("playing");
+          card.classList.add("playing-card");
+
+          speakLines(item.lines, parseFloat(rateSelect.value), session, 0);
+        });
       });
     });
+
+    function highlightHashTarget() {
+      document.querySelectorAll(".card.active-target").forEach((el) => {
+        el.classList.remove("active-target");
+      });
+
+      const hash = window.location.hash.replace(/^#/, "");
+      if (!hash) return;
+
+      const targetCard = document.getElementById(hash);
+      if (targetCard && targetCard.classList.contains("card")) {
+        targetCard.classList.add("active-target");
+        targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
 
     if ("speechSynthesis" in window) {
       window.speechSynthesis.onvoiceschanged = () => {
@@ -217,7 +388,9 @@
       };
     }
 
-    window.addEventListener("beforeunload", stopSpeech);
+    window.addEventListener("DOMContentLoaded", highlightHashTarget);
+    window.addEventListener("hashchange", highlightHashTarget);
+    window.addEventListener("beforeunload", stopPlayback);
   </script>
 </body>
 </html>
