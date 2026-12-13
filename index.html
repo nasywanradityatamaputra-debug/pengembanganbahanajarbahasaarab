@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maharah Istima - Latihan Audio</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #f4f6f9;
+      color: #1e293b;
+    }
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    .header {
+      background: #ffffff;
+      padding: 18px 20px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+    .header h1 {
+      margin: 0 0 6px;
+      font-size: 1.25rem;
+    }
+    .header p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #475569;
+    }
+    .card {
+      background: #ffffff;
+      padding: 16px 18px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .info .title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+    .info .sub {
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    select {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.85rem;
+      color: #1e293b;
+    }
+    button.play-btn {
+      padding: 9px 14px;
+      border: none;
+      border-radius: 8px;
+      background: #0f766e;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    button.play-btn.playing {
+      background: #dc2626;
+    }
+    .note {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      font-size: 0.82rem;
+      color: #78350f;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Maharah Istima' — Bab 1</h1>
+      <p>Tekan tombol <strong>Play</strong> lalu dengarkan audio dengan saksama.</p>
+    </div>
+
+    <div id="track-list"></div>
+
+    <div class="note">
+      <strong>Catatan:</strong> Audio dibacakan langsung oleh mesin suara bahasa Arab di perangkat Anda. Jika suara tidak muncul, pastikan volume HP aktif dan perangkat mendukung suara bahasa Arab (<code>ar-SA</code> / <code>ar</code>).
+    </div>
+  </div>
+
+  <script>
+    const tracks = [
+      {
+        id: "latihan-1",
+        title: "Latihan 1 — Nomor Telepon",
+        sub: "Dengarkan dan catat angka yang disebutkan",
+        text: "كَمْ رَقْمُ هَاتِفِكَ؟ رَقْمُ هَاتِفِي صِفْرٌ وَثَمَانِيَةٌ وَخَمْسَةٌ وَسَبْعَةٌ وَثَلَاثَةٌ وَأَرْبَعَةٌ وَاثْنَانِ وَوَاحِدٌ وَسِتَّةٌ وَتِسْعَةٌ."
+      },
+      {
+        id: "latihan-2",
+        title: "Latihan 2 — Perkenalan Singkat",
+        sub: "Dengarkan asal dan profesi pembicara",
+        text: "السَّلَامُ عَلَيْكُمْ. اِسْمِي أَحْمَدُ. أَنَا طَالِبٌ مِنْ إِنْدُونِيسِيَا."
+      },
+      {
+        id: "latihan-3",
+        title: "Latihan 3 — Waktu & Kegiatan",
+        sub: "Dengarkan jam mulai belajar di sekolah",
+        text: "يَبْدَأُ الدَّرْسُ فِي السَّاعَةِ السَّابِعَةِ صَبَاحًا، وَيَنْتَهِي فِي السَّاعَةِ الثَّانِيَةَ عَشْرَةَ ظُهْرًا."
+      }
+    ];
+
+    const listEl = document.getElementById("track-list");
+    let activeBtn = null;
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      if (activeBtn) {
+        activeBtn.textContent = "Play";
+        activeBtn.classList.remove("playing");
+        activeBtn = null;
+      }
+    }
+
+    function pickArabicVoice() {
+      const voices = window.speechSynthesis.getVoices();
+      return (
+        voices.find(v => v.lang === "ar-SA") ||
+        voices.find(v => v.lang && v.lang.toLowerCase().startsWith("ar")) ||
+        null
+      );
+    }
+
+    tracks.forEach((track) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.id = track.id;
+
+      card.innerHTML = `
+        <div class="info">
+          <div class="title">${track.title}</div>
+          <div class="sub">${track.sub}</div>
+        </div>
+        <div class="controls">
+          <select aria-label="Kecepatan baca" id="rate-${track.id}">
+            <option value="0.75">Pelan</option>
+            <option value="1" selected>Normal</option>
+          </select>
+          <button type="button" class="play-btn" id="btn-${track.id}">Play</button>
+        </div>
+      `;
+
+      listEl.appendChild(card);
+
+      const btn = card.querySelector(".play-btn");
+      const rateSelect = card.querySelector("select");
+
+      btn.addEventListener("click", () => {
+        if (!("speechSynthesis" in window)) {
+          alert("Browser ini belum mendukung fitur pembacaan suara otomatis.");
+          return;
+        }
+
+        const isSamePlaying = activeBtn === btn;
+        stopSpeech();
+        if (isSamePlaying) return;
+
+        const utterance = new SpeechSynthesisUtterance(track.text);
+        utterance.lang = "ar-SA";
+        utterance.rate = parseFloat(rateSelect.value);
+
+        const arabicVoice = pickArabicVoice();
+        if (arabicVoice) utterance.voice = arabicVoice;
+
+        btn.textContent = "Stop";
+        btn.classList.add("playing");
+        activeBtn = btn;
+
+        utterance.onend = () => {
+          if (activeBtn === btn) {
+            btn.textContent = "Play";
+            btn.classList.remove("playing");
+            activeBtn = null;
+          }
+        };
+
+        utterance.onerror = () => {
+          stopSpeech();
+        };
+
+        window.speechSynthesis.speak(utterance);
+      });
+    });
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = () => {
+        pickArabicVoice();
+      };
+    }
+
+    window.addEventListener("beforeunload", stopSpeech);
+  </script>
+</body>
+</html>
